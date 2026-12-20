@@ -1,6 +1,29 @@
 # TaxSecure Portal
 
+[![Quality & Security](https://github.com/aalali1006-bot/taxsecure-portal/actions/workflows/ci.yml/badge.svg)](https://github.com/aalali1006-bot/taxsecure-portal/actions/workflows/ci.yml)
+[![Azure IaC Security](https://github.com/aalali1006-bot/taxsecure-portal/actions/workflows/azure-security.yml/badge.svg)](https://github.com/aalali1006-bot/taxsecure-portal/actions/workflows/azure-security.yml)
+[![CodeQL](https://github.com/aalali1006-bot/taxsecure-portal/actions/workflows/codeql.yml/badge.svg)](https://github.com/aalali1006-bot/taxsecure-portal/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
+
 TaxSecure Portal is a security-focused client portal demonstration for tax advisory firms. It is designed as a companion project to the Secure Azure Workload Lab and shows how secure document exchange, least-privilege access, workflow traceability and data-minimised collaboration can be presented in a polished product experience.
+
+> Docs: [Threat model (STRIDE)](docs/threat-model.md) · [Security architecture](docs/security-architecture.md) · [Public demo scope](docs/public-demo-scope.md)
+
+```mermaid
+flowchart LR
+  C["Client"]:::a -->|"posture-checked access<br/>Zscaler ZPA · 443 only"| P["TaxSecure Portal<br/>React + tRPC"]:::p
+  CW["Caseworker · Firm admin"]:::a --> P
+  P -->|"role + ownership check"| DB[("Database<br/>metadata + references")]:::d
+  P -->|"validated PDF/JPG/PNG ≤ 10 MB"| S[("Protected object storage")]:::d
+  P -->|"metadata-only handoff"| T["Microsoft Teams"]:::t
+  DB -->|"hash-linked events"| AUD["Audit evidence chain"]:::e
+  AUD -.->|"Log Analytics · KQL · IR runbook"| AZ["Azure lab"]:::e
+  classDef a fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef p fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef d fill:#fef3c7,stroke:#b45309,color:#78350f
+  classDef t fill:#ede9fe,stroke:#6d28d9,color:#4c1d95
+  classDef e fill:#f3e8ff,stroke:#7e22ce,color:#581c87
+```
 
 ## Demonstrated security controls
 
